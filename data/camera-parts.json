@@ -1,0 +1,214 @@
+[
+  {
+    "num": 1,
+    "id": "lente",
+    "name": "Objetivo / Lente",
+    "title": "Objetivo / Lente",
+    "subtitle": "Óptica, distancia focal y enfoque",
+    "summary": "Es el conjunto de cristales curvos que recoge los rayos de luz de la escena y los proyecta nítidamente sobre el sensor.",
+    "specs": [
+      { "label": "Parámetro clave", "value": "Distancia focal (mm)" },
+      { "label": "Control físico", "value": "Anillos de Zoom y Enfoque" }
+    ],
+    "bullets": [
+      "Gran angular (18–35 mm): abarca mucho paisaje o arquitectura en el encuadre.",
+      "Estándar (50 mm): perspectiva muy similar a la del ojo humano.",
+      "Teleobjetivo (70–200+ mm): acerca sujetos lejanos y comprime el fondo.",
+      "Anillo de enfoque: ajusta la distancia a la que el sujeto aparece perfectamente nítido."
+    ],
+    "tip": "Pulsa 'Desmontar Lente' abajo para ver la bayoneta metálica y el sensor interior.",
+    "view": { "yaw": 0.48, "pitch": 0.16, "distance": 5.8, "target": [0, 0.04, 0.85] },
+    "demos": [
+      { "label": "🔭 Zoom 24mm (Angular)", "action": "setFocal", "value": 24 },
+      { "label": "🎯 Zoom 150mm (Tele)", "action": "setFocal", "value": 150 },
+      { "label": "🔍 Desmontar / Montar", "action": "toggleDetach" }
+    ]
+  },
+  {
+    "num": 2,
+    "id": "diafragma",
+    "name": "Diafragma (Apertura)",
+    "title": "Diafragma (Apertura)",
+    "subtitle": "El iris que regula cuánta luz entra",
+    "summary": "Sistema de láminas superpuestas dentro del objetivo que se abre o se cierra como la pupila del ojo humano.",
+    "specs": [
+      { "label": "Parámetro clave", "value": "Número f/ (f/1.4 – f/22)" },
+      { "label": "Efecto secundario", "value": "Profundidad de campo (Bokeh)" }
+    ],
+    "bullets": [
+      "Número f/ pequeño (ej. f/1.4 o f/2.8): agujero MUY abierto → entra mucha luz y el fondo se desenfoca (ideal para retratos).",
+      "Número f/ grande (ej. f/11 o f/22): agujero cerrado → entra menos luz y todo sale enfocado (ideal para paisajes).",
+      "Observa el interior del lente en la vista 3D: las 8 láminas se mueven en tiempo real."
+    ],
+    "tip": "En fotografía, el número f/ es inverso: cuanto más chico el número, más grande la abertura.",
+    "view": { "yaw": 0.16, "pitch": 0.08, "distance": 4.5, "target": [0, 0.02, 0.9] },
+    "demos": [
+      { "label": "⭕ Abrir a f/1.4", "action": "setApertureIdx", "value": 0 },
+      { "label": "🔘 Cerrar a f/16", "action": "setApertureIdx", "value": 7 }
+    ]
+  },
+  {
+    "num": 3,
+    "id": "obturador",
+    "name": "Obturador y Disparador",
+    "title": "Obturador y Disparador",
+    "subtitle": "La compuerta del tiempo",
+    "summary": "Cortinilla mecánica o electrónica situada justo delante del sensor que decide durante cuánto tiempo le llega la luz.",
+    "specs": [
+      { "label": "Parámetro clave", "value": "Velocidad (1/4000 s – 30 s)" },
+      { "label": "Efecto creativo", "value": "Congelar o barrer movimiento" }
+    ],
+    "bullets": [
+      "Botón disparador: suele tener dos pasos (medio clic para enfocar y medir luz; clic completo para capturar).",
+      "Velocidades rápidas (1/500 s, 1/4000 s): congelan gotas de agua, deportes o autos en movimiento.",
+      "Velocidades lentas (1/8 s, 1/2 s): crean estelas de luz y sensación de movimiento (requieren trípode)."
+    ],
+    "tip": "Activa 'Rayos X' y presiona 'Disparar' para ver abrirse la cortinilla interna frente al sensor.",
+    "view": { "yaw": -0.62, "pitch": 0.45, "distance": 5.0, "target": [-0.45, 0.35, 0.15] },
+    "demos": [
+      { "label": "⚡ Congelar (1/1000 s)", "action": "shootAtShutter", "value": 9 },
+      { "label": "🌊 Barrido (1/4 s)", "action": "shootAtShutter", "value": 1 },
+      { "label": "📸 Disparar ahora", "action": "shoot" }
+    ]
+  },
+  {
+    "num": 4,
+    "id": "sensor",
+    "name": "Sensor Digital (CMOS)",
+    "title": "Sensor Digital (CMOS)",
+    "subtitle": "El equivalente moderno al rollo fotográfico",
+    "summary": "Placa de silicio con millones de fotoceldas (píxeles) que convierten los fotones de luz en señales eléctricas digitales.",
+    "specs": [
+      { "label": "Parámetro clave", "value": "Sensibilidad ISO (100 – 12800+)" },
+      { "label": "Tamaños comunes", "value": "Full Frame, APS-C, Micro 4/3" }
+    ],
+    "bullets": [
+      "ISO bajo (100–200): máxima calidad, colores limpios y cero grano, ideal con buena luz.",
+      "ISO alto (3200–12800): amplifica la señal en lugares oscuros, pero añade 'ruido' (granulado digital).",
+      "Sensores más grandes captan más luz, ofrecen mejor rango dinámico y desenfocan mejor el fondo."
+    ],
+    "tip": "Activa Rayos X o Desmonta el Lente para ver el chip aguamarina del sensor en el centro del cuerpo.",
+    "view": { "yaw": 0.22, "pitch": 0.12, "distance": 4.8, "target": [0, 0.0, 0.15] },
+    "demos": [
+      { "label": "🩻 Ver Interior (Rayos X)", "action": "setXray", "value": true },
+      { "label": "🌙 Probar ISO 6400", "action": "setIsoIdx", "value": 6 },
+      { "label": "☀️ Probar ISO 100", "action": "setIsoIdx", "value": 0 }
+    ]
+  },
+  {
+    "num": 5,
+    "id": "visor",
+    "name": "Visor y Pentaprisma",
+    "title": "Visor y Pentaprisma",
+    "subtitle": "Encuadre preciso sin distracciones",
+    "summary": "Ventanilla superior con ocular que te permite mirar exactamente lo que capta el lente para componer la foto.",
+    "specs": [
+      { "label": "OVF (Réflex/DSLR)", "value": "Espejo + Pentaprisma óptico" },
+      { "label": "EVF (Mirrorless)", "value": "Mini pantalla OLED en vivo" }
+    ],
+    "bullets": [
+      "En cámaras DSLR, un espejo y un pentaprisma desvían la luz del lente hacia tu ojo.",
+      "En cámaras Mirrorless (sin espejo), la luz va directo al sensor y el visor electrónico muestra la exposición final antes de disparar.",
+      "Ayuda a estabilizar la cámara al apoyarla contra el rostro."
+    ],
+    "tip": "Rota la cámara hacia atrás para ver la goma ocular del visor sobre la pantalla.",
+    "view": { "yaw": 2.75, "pitch": 0.25, "distance": 5.0, "target": [0, 0.55, -0.25] },
+    "demos": [
+      { "label": "👁️ Enfocar Visor Trasero", "action": "setAngle", "value": "back" }
+    ]
+  },
+  {
+    "num": 6,
+    "id": "dial",
+    "name": "Dial de Modos",
+    "title": "Dial de Modos",
+    "subtitle": "Nivel de control automático o manual",
+    "summary": "Rueda superior que define quién toma las decisiones de exposición: la computadora de la cámara o el fotógrafo.",
+    "specs": [
+      { "label": "Automáticos", "value": "AUTO / P (Programado)" },
+      { "label": "Semiautomáticos / Manual", "value": "Av (A) · Tv (S) · M" }
+    ],
+    "bullets": [
+      "AUTO: la cámara decide apertura, velocidad, ISO y flash por ti.",
+      "P (Program): calcula exposición pero te deja ajustar ISO o compensación.",
+      "Av / A (Prioridad Apertura): tú eliges el f/ (bokeh) y la cámara ajusta la velocidad.",
+      "Tv / S (Prioridad Velocidad): tú eliges la velocidad (congelar/barrer) y ella ajusta el f/.",
+      "M (Manual): control creativo absoluto de los tres pilares."
+    ],
+    "tip": "Mira girar el dial físico sobre la cámara cuando cambias el modo en el Simulador.",
+    "view": { "yaw": 0.78, "pitch": 0.92, "distance": 4.8, "target": [0.45, 0.45, -0.05] },
+    "demos": [
+      { "label": "Cambiar a Av (Apertura)", "action": "setMode", "value": "Av" },
+      { "label": "Cambiar a Tv (Velocidad)", "action": "setMode", "value": "Tv" },
+      { "label": "Cambiar a M (Manual)", "action": "setMode", "value": "M" }
+    ]
+  },
+  {
+    "num": 7,
+    "id": "flash",
+    "name": "Zapata y Flash",
+    "title": "Zapata (Hot Shoe) y Flash",
+    "subtitle": "Iluminación artificial y accesorios",
+    "summary": "El flash aporta un destello breve para iluminar escenas oscuras o rellenar sombras; la zapata conecta flashes externos o micrófonos.",
+    "specs": [
+      { "label": "Zapata universal", "value": "Contactos eléctricos sincronizados" },
+      { "label": "Uso clave", "value": "Relleno en contraluz / Poca luz" }
+    ],
+    "bullets": [
+      "Sincronización: el destello ocurre exactamente cuando el obturador está abierto.",
+      "Zapata caliente (Hot Shoe): permite montar flashes potentes (Speedlite), disparadores inalámbricos o micrófonos.",
+      "Flash de relleno: útil incluso de día para suavizar sombras duras en el rostro."
+    ],
+    "tip": "Activa el flash y dispara para ver cómo se levanta el cabezal y se ilumina el sujeto.",
+    "view": { "yaw": 0.42, "pitch": 0.58, "distance": 5.0, "target": [0, 0.7, 0.05] },
+    "demos": [
+      { "label": "⚡ Activar Flash y Disparar", "action": "toggleFlashAndShoot" }
+    ]
+  },
+  {
+    "num": 8,
+    "id": "pantalla",
+    "name": "Pantalla LCD",
+    "title": "Pantalla LCD Articulada",
+    "subtitle": "Live View, menús, histograma y revisión",
+    "summary": "Monitor trasero donde previsualizas la toma en tiempo real (Live View), navegas menús, revisas fotos y lees el histograma.",
+    "specs": [
+      { "label": "Articulación", "value": "Abatible para ángulos bajos/altos" },
+      { "label": "Datos en pantalla", "value": "Exposición, rejilla e histograma" }
+    ],
+    "bullets": [
+      "Muestra en vivo cómo afectan tus ajustes de brillo, color (Balance de Blancos) y enfoque.",
+      "Las pantallas abatibles facilitan grabar video, hacer vlogs o fotografiar a ras del suelo.",
+      "Permite activar ayudas como la 'Regla de los Tercios' o alertas de altas luces quemadas."
+    ],
+    "tip": "¡Fíjate en la parte trasera de la cámara 3D: la pantalla muestra la imagen del simulador en vivo!",
+    "view": { "yaw": 2.79, "pitch": 0.14, "distance": 5.1, "target": [0.05, -0.05, -0.35] },
+    "demos": [
+      { "label": "📱 Abatir Pantalla", "action": "toggleTiltLcd" },
+      { "label": "🔄 Ver Parte Trasera", "action": "setAngle", "value": "back" }
+    ]
+  },
+  {
+    "num": 9,
+    "id": "cuerpo",
+    "name": "Cuerpo y Empuñadura",
+    "title": "Cuerpo y Empuñadura",
+    "subtitle": "Estructura, ergonomía, energía y puertos",
+    "summary": "Chasis sellado (aleación de magnesio o policarbonato) que protege la electrónica, aloja la batería, tarjeta SD y ofrece agarre firme.",
+    "specs": [
+      { "label": "Almacenamiento", "value": "Ranuras SD / CFexpress (RAW + JPG)" },
+      { "label": "Conectividad", "value": "USB-C, HDMI, Micrófono, Rosca trípode" }
+    ],
+    "bullets": [
+      "Empuñadura ergonómica: diseñada para sostener el peso con la mano derecha y alcanzar botones con un dedo.",
+      "Pantalla OLED superior: muestra de un vistazo velocidad, apertura, ISO y batería restante.",
+      "Rosca inferior estándar (1/4\") para fijar la cámara en un trípode estable."
+    ],
+    "tip": "Arrastra el deslizador de 'Despiece' para separar todas las partes del chasis.",
+    "view": { "yaw": -0.75, "pitch": 0.18, "distance": 5.8, "target": [-0.35, 0, 0.1] },
+    "demos": [
+      { "label": "💥 Ver Despiece Completo", "action": "setExplode", "value": 85 },
+      { "label": "🧩 Armar Cámara", "action": "setExplode", "value": 0 }
+    ]
+  }
+]
