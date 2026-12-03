@@ -1,0 +1,180 @@
+<div class="tab-pane-inner">
+  <div class="sim-header">
+    <div>
+      <h2>Simulador Óptico y de Exposición</h2>
+      <p class="muted">Mueve los controles y observa el cambio en la cámara 3D y en la foto.</p>
+    </div>
+    <button type="button" class="reset-btn" (click)="state.resetExposure()">Restablecer</button>
+  </div>
+
+  <div class="sim-viewport-wrap">
+    <canvas #simCanvas width="480" height="280"></canvas>
+    <div class="sim-overlay-stats">
+      <span>En vivo</span>
+      <span>{{ evAdvice() }}</span>
+    </div>
+  </div>
+
+  <div class="sim-analytics">
+    <div class="histogram-box">
+      <span class="micro-label">Histograma Luminancia</span>
+      <canvas #histCanvas width="220" height="56"></canvas>
+    </div>
+    <div class="ev-box">
+      <span class="micro-label">Exposímetro</span>
+      <div class="ev-value">{{ evFormatted() }}</div>
+      <span class="ev-advice">{{ evAdvice() }}</span>
+    </div>
+  </div>
+
+  <div class="control-block">
+    <div class="control-head">
+      <span>Dial de Modos</span>
+      <strong>{{ modeDescription() }}</strong>
+    </div>
+    <div class="mode-dial-grid">
+      @for (m of modes; track m.id) {
+        <button
+          type="button"
+          class="mode-chip"
+          [class.active]="state.exposureSnapshot().mode === m.id"
+          (click)="state.setMode(m.id)">
+          {{ m.label }}
+        </button>
+      }
+    </div>
+  </div>
+
+  <div class="sliders-stack">
+    <div class="slider-item">
+      <div class="slider-top">
+        <label for="slAperture">Diafragma (Apertura)</label>
+        <span class="slider-val">f/{{ state.exposureSnapshot().aperture }}</span>
+      </div>
+      <input
+        id="slAperture"
+        type="range"
+        min="0"
+        [max]="maxApertureIdx"
+        step="1"
+        [value]="apertureIdx()"
+        (input)="onApertureInput($event)" />
+      <div class="slider-hints">
+        <span>f/1.4 (Mucha luz · Bokeh)</span>
+        <span>f/22 (Poca luz · Todo nítido)</span>
+      </div>
+    </div>
+
+    <div class="slider-item">
+      <div class="slider-top">
+        <label for="slShutter">Velocidad de Obturación</label>
+        <span class="slider-val">{{ state.exposureSnapshot().shutterText }} s</span>
+      </div>
+      <input
+        id="slShutter"
+        type="range"
+        min="0"
+        [max]="maxShutterIdx"
+        step="1"
+        [value]="shutterIdx()"
+        (input)="onShutterInput($event)" />
+      <div class="slider-hints">
+        <span>1/2 s (Movimiento barrido)</span>
+        <span>1/4000 s (Congela acción)</span>
+      </div>
+    </div>
+
+    <div class="slider-item">
+      <div class="slider-top">
+        <label for="slIso">Sensibilidad ISO</label>
+        <span class="slider-val">ISO {{ state.exposureSnapshot().iso }}</span>
+      </div>
+      <input
+        id="slIso"
+        type="range"
+        min="0"
+        [max]="maxIsoIdx"
+        step="1"
+        [value]="isoIdx()"
+        (input)="onIsoInput($event)" />
+      <div class="slider-hints">
+        <span>100 (Imagen limpia)</span>
+        <span>12800 (Mucha luz · Más ruido)</span>
+      </div>
+    </div>
+
+    <div class="slider-item">
+      <div class="slider-top">
+        <label for="slFocal">Distancia Focal (Zoom)</label>
+        <span class="slider-val">{{ state.exposureSnapshot().focalMm }} mm</span>
+      </div>
+      <input
+        id="slFocal"
+        type="range"
+        min="18"
+        max="200"
+        step="2"
+        [value]="state.exposureSnapshot().focalMm"
+        (input)="onFocalInput($event)" />
+      <div class="slider-hints">
+        <span>18mm (Gran angular)</span>
+        <span>200mm (Teleobjetivo)</span>
+      </div>
+    </div>
+
+    <div class="slider-item">
+      <div class="slider-top">
+        <label for="slFocus">Anillo de Enfoque</label>
+        <span class="slider-val">{{ focusLabel() }}</span>
+      </div>
+      <input
+        id="slFocus"
+        type="range"
+        min="0"
+        max="100"
+        step="1"
+        [value]="state.exposureSnapshot().focusNorm * 100"
+        (input)="onFocusInput($event)" />
+      <div class="slider-hints">
+        <span>Primer plano</span>
+        <span>Infinito (Fondo)</span>
+      </div>
+    </div>
+
+    <div class="slider-item">
+      <div class="slider-top">
+        <label for="slWB">Balance de Blancos (Kelvin)</label>
+        <span class="slider-val">{{ state.exposureSnapshot().kelvin }} K</span>
+      </div>
+      <input
+        id="slWB"
+        type="range"
+        min="2500"
+        max="9000"
+        step="100"
+        [value]="state.exposureSnapshot().kelvin"
+        (input)="onKelvinInput($event)" />
+      <div class="slider-hints">
+        <span>2500K (Frío / Azul)</span>
+        <span>9000K (Cálido / Ámbar)</span>
+      </div>
+    </div>
+
+    <div class="sim-toggles-row">
+      <label class="toggle-chip">
+        <input
+          type="checkbox"
+          [checked]="state.exposureSnapshot().flash"
+          (change)="onFlashChange($event)" />
+        <span>⚡ Flash Activo</span>
+      </label>
+      <label class="toggle-chip">
+        <input
+          type="checkbox"
+          [checked]="state.tiltLcd()"
+          (change)="onTiltChange($event)" />
+        <span>📱 Abatir Pantalla 3D</span>
+      </label>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,45 @@
+<div class="app-shell">
+  <app-topbar />
+
+  <main class="workspace">
+    <app-camera-stage />
+
+    <aside class="info-panel">
+      <div class="tab-pane" [class.active]="state.activeTab() === 'presentacion'">
+        <app-presentation-guide />
+      </div>
+
+      <div class="tab-pane" [class.active]="state.activeTab() === 'partes'">
+        <app-parts-inspector />
+      </div>
+
+      <div class="tab-pane" [class.active]="state.activeTab() === 'simulador'">
+        <app-exposure-simulator />
+      </div>
+    </aside>
+  </main>
+
+  @if (state.showShortcutsModal()) {
+    <div class="modal-backdrop" (click)="state.showShortcutsModal.set(false)">
+      <div class="modal-card" (click)="$event.stopPropagation()">
+        <div class="modal-head">
+          <h3>Atajos de Teclado para Exposición</h3>
+          <button
+            type="button"
+            class="close-btn"
+            (click)="state.showShortcutsModal.set(false)">
+            ✕
+          </button>
+        </div>
+        <div class="shortcuts-list">
+          @for (item of shortcuts; track item.key) {
+            <div class="shortcut-row">
+              <kbd>{{ item.key }}</kbd>
+              <span>{{ item.desc }}</span>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  }
+</div>

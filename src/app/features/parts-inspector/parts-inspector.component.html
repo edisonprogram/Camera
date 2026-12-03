@@ -1,0 +1,59 @@
+<div class="tab-pane-inner">
+  <div class="parts-selector">
+    @for (part of state.parts(); track part.id) {
+      <button
+        type="button"
+        class="part-chip"
+        [class.active]="activePart()?.id === part.id"
+        (click)="state.selectPart(part.id, false)">
+        <span class="part-chip-num">{{ part.num }}</span>
+        <span>{{ part.name }}</span>
+      </button>
+    }
+  </div>
+
+  @if (activePart(); as part) {
+    <div class="part-detail">
+      <div>
+        <span class="slide-tag">Pieza #{{ part.num }} · {{ part.subtitle }}</span>
+        <h2 class="slide-title">{{ part.title }}</h2>
+        <p class="slide-lead">{{ part.summary }}</p>
+      </div>
+
+      <div class="spec-grid">
+        @for (spec of part.specs; track spec.label) {
+          <div class="spec-box">
+            <span>{{ spec.label }}</span>
+            <strong>{{ spec.value }}</strong>
+          </div>
+        }
+      </div>
+
+      <div class="info-card">
+        <h3>Funciones y claves para explicar</h3>
+        <ul class="bullet-list">
+          @for (b of part.bullets; track b) {
+            <li>{{ b }}</li>
+          }
+        </ul>
+      </div>
+
+      <div class="analogy-box">
+        <strong>Tip interactivo:</strong> {{ part.tip }}
+      </div>
+
+      @if (part.demos.length) {
+        <div class="demo-cta-row">
+          @for (demo of part.demos; track demo.label) {
+            <button
+              type="button"
+              class="demo-btn"
+              (click)="state.runDemoAction(demo.action, demo.value)">
+              {{ demo.label }}
+            </button>
+          }
+        </div>
+      }
+    </div>
+  }
+</div>

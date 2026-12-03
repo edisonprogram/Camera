@@ -1,0 +1,76 @@
+<div class="tab-pane-inner">
+  <div class="slide-header">
+    <span class="slide-counter">
+      Diapositiva {{ state.currentSlideIdx() + 1 }} de {{ state.slides().length || 8 }}
+    </span>
+    <div class="slide-nav-btns">
+      <button
+        type="button"
+        class="nav-arrow"
+        title="Anterior (←)"
+        [disabled]="state.currentSlideIdx() === 0"
+        (click)="prevSlide()">
+        ← Anterior
+      </button>
+      <button
+        type="button"
+        class="nav-arrow primary"
+        title="Siguiente (→)"
+        [disabled]="state.currentSlideIdx() >= state.slides().length - 1"
+        (click)="nextSlide()">
+        Siguiente →
+      </button>
+    </div>
+  </div>
+
+  <div class="slide-progress-bar">
+    <div class="slide-progress-fill" [style.width.%]="progressPct()"></div>
+  </div>
+
+  <div class="slide-dots">
+    @for (slide of state.slides(); track slide.id; let i = $index) {
+      <button
+        type="button"
+        class="slide-dot-btn"
+        [class.active]="i === state.currentSlideIdx()"
+        [title]="slide.title"
+        (click)="state.goToSlide(i)">
+        {{ i + 1 }}
+      </button>
+    }
+  </div>
+
+  @if (state.currentSlide(); as slide) {
+    <article class="slide-content">
+      <span class="slide-tag">{{ slide.tag }}</span>
+      <h2 class="slide-title">{{ slide.title }}</h2>
+      <p class="slide-lead">{{ slide.lead }}</p>
+
+      <div class="info-card">
+        <h3>Puntos clave para explicar</h3>
+        <ul class="bullet-list">
+          @for (b of slide.bullets; track b) {
+            <li>{{ b }}</li>
+          }
+        </ul>
+      </div>
+
+      <div class="analogy-box">
+        <strong>💡 Recurso de exposición:</strong> {{ slide.analogy }}
+      </div>
+
+      @if (slide.demos.length) {
+        <div class="demo-cta-row">
+          @for (demo of slide.demos; track demo.label) {
+            <button
+              type="button"
+              class="demo-btn"
+              (click)="state.runDemoAction(demo.action, demo.value)">
+              {{ demo.label }}
+            </button>
+          }
+        </div>
+      }
+    </article>
+  }
+</div>

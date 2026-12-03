@@ -1,0 +1,159 @@
+<section class="stage-panel" aria-label="Visor 3D interactivo de cámara">
+  <canvas
+    #glCanvas
+    id="glCanvas"
+    (pointerdown)="onPointerDown($event)"
+    (pointermove)="onPointerMove($event)"
+    (pointerup)="onPointerUp($event)"
+    (pointerleave)="onPointerLeave()"
+    (contextmenu)="$event.preventDefault()"
+    (wheel)="onWheel($event)">
+  </canvas>
+
+  @if (webglError(); as err) {
+    <div class="webgl-error">{{ err }}</div>
+  }
+
+  <!-- Projected 3D Hotspots Layer -->
+  <div #hotspotsLayer class="hotspots-layer" [style.display]="state.showHotspots() ? 'block' : 'none'"></div>
+
+  <!-- Hover Tooltip -->
+  @if (tooltipText(); as tip) {
+    <div
+      class="hover-tooltip"
+      [style.left.px]="tooltipPos().x"
+      [style.top.px]="tooltipPos().y">
+      {{ tip }}
+    </div>
+  }
+
+  <!-- Top-Left Camera HUD Status -->
+  <div class="stage-hud-top">
+    <div class="hud-badge">
+      <span class="rec-dot"></span>
+      <span>{{ state.hudLabel() }}</span>
+    </div>
+    <div class="hud-hint">
+      Clic en una pieza para inspeccionar · Arrastra para rotar · Rueda para zoom
+    </div>
+  </div>
+
+  <!-- Top-Right Pastel OLED Exposure Meter -->
+  <div class="camera-oled" title="Lectura rápida de exposición">
+    <div class="oled-row">
+      <span class="oled-mode">{{ state.exposureSnapshot().mode }}</span>
+      <span class="oled-val">{{ state.exposureSnapshot().shutterText }}</span>
+      <span class="oled-val">f/{{ state.exposureSnapshot().aperture }}</span>
+      <span class="oled-val">ISO {{ state.exposureSnapshot().iso }}</span>
+    </div>
+    <div class="oled-meter">
+      <span>-2</span><span>-1</span><span class="meter-center">0</span><span>+1</span><span>+2</span>
+      <div
+        class="meter-needle"
+        [style.left]="needleLeftPct()"
+        [style.background]="needleColor()">
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Mini Live Preview -->
+  <div
+    class="mini-preview-card"
+    [class.hidden]="state.activeTab() === 'simulador'"
+    title="Clic para abrir el Simulador completo"
+    (click)="state.setTab('simulador')">
+    <div class="mini-preview-header">
+      <span>Vista del Sensor</span>
+      <span class="mini-ev">{{ evBadge() }}</span>
+    </div>
+    <canvas #miniSimCanvas width="220" height="132"></canvas>
+  </div>
+
+  <!-- Shutter Flash Overlay -->
+  <div class="shutter-flash" [class.fire]="state.shutterFlashing()"></div>
+
+  <!-- Bottom 3D Blueprint Controls Dock -->
+  <div class="stage-dock">
+    <div class="dock-group">
+      <button
+        type="button"
+        class="dock-btn"
+        [class.active]="state.showHotspots()"
+        title="Mostrar/ocultar pines numerados (H)"
+        (click)="state.showHotspots.update(v => !v)">
+        📍 Pines
+      </button>
+
+      <button
+        type="button"
+        class="dock-btn"
+        [class.active]="state.linesOnly()"
+        title="Vista de plano técnico solo líneas (W)"
+        (click)="state.linesOnly.update(v => !v)">
+        📐 Solo Líneas
+      </button>
+
+      <button
+        type="button"
+        class="dock-btn"
+        [class.active]="state.xray()"
+        title="Ver interior y rayos de luz (X)"
+        (click)="state.xray.update(v => !v)">
+        🩻 Rayos X
+      </button>
+
+      <button
+        type="button"
+        class="dock-btn"
+        [class.active]="state.detachLens()"
+        title="Desmontar objetivo (L)"
+        (click)="state.detachLens.update(v => !v)">
+        🔍 Desmontar Lente
+      </button>
+
+      <button
+        type="button"
+        class="dock-btn"
+        [class.active]="state.autoRotate()"
+        title="Rotación automática"
+        (click)="state.autoRotate.update(v => !v)">
+        🔄 Auto-girar
+      </button>
+    </div>
+
+    <div class="dock-divider"></div>
+
+    <label class="explode-control" title="Separar piezas en vista explodida (E)">
+      <span>💥 Despiece</span>
+      <input
+        type="range"
+        min="0"
+        max="100"
+        [value]="state.explodePercent()"
+        (input)="onExplodeChange($event)" />
+    </label>
+
+    <div class="dock-divider"></div>
+
+    <div class="dock-group">
+      @for (preset of anglePresets; track preset.key) {
+        <button
+          type="button"
+          class="dock-btn subtle"
+          [title]="preset.title"
+          (click)="state.setAnglePreset(preset.key)">
+          {{ preset.label }}
+        </button>
+      }
+    </div>
+
+    <button
+      type="button"
+      class="shutter-cta"
+      title="Simular disparo (Barra espaciadora)"
+      (click)="state.shootPhoto()">
+      <span class="shutter-ring"></span>
+      Disparar
+    </button>
+  </div>
+</section>

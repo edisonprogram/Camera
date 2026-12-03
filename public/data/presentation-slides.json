@@ -1,0 +1,191 @@
+[
+  {
+    "id": "intro",
+    "order": 1,
+    "tag": "1 · Introducción",
+    "title": "¿Qué es una cámara y cómo captura una imagen?",
+    "lead": "En esencia, toda cámara —desde un celular hasta una cámara profesional— funciona como una caja oscura controlada que deja pasar la cantidad exacta de luz hacia un sensor.",
+    "partId": null,
+    "view": { "yaw": 0.58, "pitch": 0.24, "distance": 6.2, "target": [0, 0.05, 0.25] },
+    "xray": false,
+    "explode": 0,
+    "detachLens": false,
+    "bullets": [
+      "La luz rebota en los objetos, entra por el objetivo (lente) y atraviesa el diafragma y el obturador.",
+      "Al llegar al sensor digital, millones de celdas fotosensibles transforman esa luz en datos (píxeles).",
+      "El usuario controla cuánta luz entra, durante cuánto tiempo y cómo se interpreta."
+    ],
+    "analogy": "Analogía rápida: la cámara funciona igual que el ojo humano: el lente es el cristalino, el diafragma es la pupila, el obturador es el párpado y el sensor es la retina.",
+    "demos": [
+      { "label": "🩻 Activar Rayos X (Ver luz)", "action": "setXray", "value": true },
+      { "label": "📐 Ver Solo Líneas", "action": "toggleLinesOnly" },
+      { "label": "💥 Ver Despiece 3D", "action": "setExplode", "value": 75 },
+      { "label": "🔄 Restablecer vista", "action": "resetVisuals" }
+    ]
+  },
+  {
+    "id": "lente",
+    "order": 2,
+    "tag": "2 · Óptica",
+    "title": "El Objetivo: Distancia Focal (Zoom) y Enfoque",
+    "lead": "El objetivo reúne la luz y define tanto el ángulo de visión (qué tanto cabe en la foto) como el plano que estará nítido.",
+    "partId": "lente",
+    "view": { "yaw": 0.48, "pitch": 0.16, "distance": 5.8, "target": [0, 0.04, 0.85] },
+    "xray": false,
+    "explode": 0,
+    "detachLens": false,
+    "bullets": [
+      "Gran angular (18–35 mm): ideal para paisajes, interiores y arquitectura porque amplía la escena.",
+      "Normal (~50 mm): ofrece proporciones naturales similares a la visión humana.",
+      "Teleobjetivo (85–200+ mm): acerca sujetos distantes (deportes, fauna) y desenfoca mucho el fondo.",
+      "Anillo de enfoque: mueve cristales internos para enfocar primer plano, sujeto o infinito."
+    ],
+    "analogy": "Para explicar en clase: mueve la Distancia Focal de 18mm a 200mm y observa cómo el barril físico del lente 3D se extiende hacia adelante.",
+    "demos": [
+      { "label": "🔭 Probar 24mm (Angular)", "action": "setFocal", "value": 24 },
+      { "label": "🎯 Probar 160mm (Tele)", "action": "setFocal", "value": 160 },
+      { "label": "🔍 Desmontar Lente", "action": "toggleDetach" }
+    ]
+  },
+  {
+    "id": "diafragma",
+    "order": 3,
+    "tag": "3 · Pilar 1 de Exposición",
+    "title": "El Diafragma y la Apertura (Número f/)",
+    "lead": "Dentro del objetivo hay láminas metálicas que forman un orificio ajustable. Controla dos cosas a la vez: brillo y profundidad de campo.",
+    "partId": "diafragma",
+    "view": { "yaw": 0.16, "pitch": 0.08, "distance": 4.5, "target": [0, 0.02, 0.9] },
+    "xray": false,
+    "explode": 0,
+    "detachLens": false,
+    "bullets": [
+      "Apertura grande (f/1.4 – f/2.8): entra mucha luz y logra fondo muy borroso (efecto Bokeh).",
+      "Apertura cerrada (f/11 – f/22): entra poca luz, pero tanto el sujeto cercano como el fondo lejano quedan nítidos.",
+      "Regla nemotécnica: número f/ pequeño = agujero grande; número f/ grande = agujero pequeño."
+    ],
+    "analogy": "Analogía: como entrecerrar los ojos para enfocar mejor algo lejano; al cerrar la abertura aumenta la zona nítida.",
+    "demos": [
+      { "label": "⭕ Abrir a f/1.4 (Bokeh)", "action": "setApertureIdx", "value": 0 },
+      { "label": "🔘 Cerrar a f/16 (Paisaje)", "action": "setApertureIdx", "value": 7 },
+      { "label": "📊 Abrir Simulador", "action": "openSim" }
+    ]
+  },
+  {
+    "id": "obturador",
+    "order": 4,
+    "tag": "4 · Pilar 2 de Exposición",
+    "title": "El Obturador y la Velocidad de Obturación",
+    "lead": "Es la cortinilla que protege el sensor y se abre solo durante una fracción de segundo (o varios segundos) al presionar el botón disparador.",
+    "partId": "obturador",
+    "view": { "yaw": -0.62, "pitch": 0.45, "distance": 5.0, "target": [-0.45, 0.35, 0.15] },
+    "xray": true,
+    "explode": 0,
+    "detachLens": false,
+    "bullets": [
+      "Velocidad rápida (1/500 s a 1/4000 s): deja pasar poca luz, pero congela acciones rápidas sin trepidación.",
+      "Velocidad lenta (1/15 s a 2 s): entra mucha más luz y registra el rastro de objetos en movimiento (efecto seda o estelas).",
+      "Por debajo de 1/60 s a mano alzada la foto puede salir movida por el pulso."
+    ],
+    "analogy": "Analogía: es como abrir y cerrar una persiana muy rápido o muy lento frente a una ventana mientras pasa un auto.",
+    "demos": [
+      { "label": "⚡ Disparar 1/1000 s (Congela)", "action": "shootAtShutter", "value": 9 },
+      { "label": "🌊 Disparar 1/4 s (Barrido)", "action": "shootAtShutter", "value": 1 },
+      { "label": "📸 Botón Disparar", "action": "shoot" }
+    ]
+  },
+  {
+    "id": "sensor",
+    "order": 5,
+    "tag": "5 · Pilar 3 de Exposición",
+    "title": "El Sensor Digital (CMOS) y la Sensibilidad ISO",
+    "lead": "El sensor convierte la luz en imagen digital. El valor ISO regula cuánto se amplifica electrónicamente esa señal luminosa.",
+    "partId": "sensor",
+    "view": { "yaw": 0.22, "pitch": 0.12, "distance": 4.8, "target": [0, 0.0, 0.15] },
+    "xray": true,
+    "explode": 35,
+    "detachLens": false,
+    "bullets": [
+      "ISO 100 – 400: señal pura, máxima nitidez, rango dinámico y colores limpios.",
+      "ISO 1600 – 12800: permite fotografiar de noche sin flash, a cambio de introducir grano o ruido digital.",
+      "Los sensores más grandes (ej. Full Frame) captan más fotones y generan menos ruido que un sensor de celular."
+    ],
+    "analogy": "Analogía: el ISO es como subir el volumen de un micrófono en un cuarto silencioso; escuchas más fuerte, pero también oyes el zumbido de fondo (ruido).",
+    "demos": [
+      { "label": "☀️ ISO 100 (Imagen limpia)", "action": "setIsoIdx", "value": 0 },
+      { "label": "🌙 ISO 12800 (Ruido alto)", "action": "setIsoIdx", "value": 7 },
+      { "label": "💥 Ver Sensor en Despiece", "action": "setExplode", "value": 80 }
+    ]
+  },
+  {
+    "id": "triangulo",
+    "order": 6,
+    "tag": "6 · Concepto Central",
+    "title": "El Triángulo de Exposición en Equilibrio",
+    "lead": "Apertura, Velocidad e ISO trabajan juntos. Si cambias uno para lograr un efecto creativo, debes compensar con los otros para no quemar ni oscurecer la foto.",
+    "partId": null,
+    "view": { "yaw": 0.58, "pitch": 0.24, "distance": 6.2, "target": [0, 0.05, 0.25] },
+    "xray": false,
+    "explode": 0,
+    "detachLens": false,
+    "bullets": [
+      "Subexposición (-EV): foto muy oscura (faltó luz o tiempo).",
+      "Sobreexposición (+EV): foto 'quemada' o muy blanca (entró demasiada luz).",
+      "Ejemplo práctico: si cierras el diafragma para tener más nitidez (menos luz), puedes bajar la velocidad o subir el ISO para compensar.",
+      "El Exposímetro (-2 .. 0 .. +2) y el Histograma nos avisan en vivo si la exposición es correcta."
+    ],
+    "analogy": "Analogía del vaso de agua: llenar un vaso (exposición correcta) depende de qué tan abierto esté el grifo (Apertura) y cuánto tiempo lo dejes abierto (Velocidad).",
+    "demos": [
+      { "label": "🎛️ Ir al Simulador Completo", "action": "openSim" },
+      { "label": "📸 Probar Exposición Actual", "action": "shoot" }
+    ]
+  },
+  {
+    "id": "modos",
+    "order": 7,
+    "tag": "7 · Control Operativo",
+    "title": "El Dial de Modos: ¿Cuándo usar cada uno?",
+    "lead": "Las cámaras ofrecen modos automáticos para rapidez y modos semiautomáticos o manuales para tener control creativo.",
+    "partId": "dial",
+    "view": { "yaw": 0.78, "pitch": 0.92, "distance": 4.8, "target": [0.45, 0.45, -0.05] },
+    "xray": false,
+    "explode": 0,
+    "detachLens": false,
+    "bullets": [
+      "AUTO / P: ideales para situaciones imprevistas donde lo importante es no perder el momento.",
+      "Av / A (Prioridad Apertura): el modo favorito para retratos y paisajes; tú fijas el desenfoque (f/) y la cámara calcula la velocidad.",
+      "Tv / S (Prioridad Velocidad): ideal para deportes o fauna; tú fijas la velocidad y la cámara ajusta el f/.",
+      "M (Manual): indispensable en estudio, fotografía nocturna o luz constante donde quieres 100% de control."
+    ],
+    "analogy": "Consejo para tu exposición: haz clic en los botones de abajo y señala cómo gira físicamente el dial de la cámara 3D.",
+    "demos": [
+      { "label": "Modo AUTO", "action": "setMode", "value": "AUTO" },
+      { "label": "Modo Av (Apertura)", "action": "setMode", "value": "Av" },
+      { "label": "Modo Tv (Velocidad)", "action": "setMode", "value": "Tv" },
+      { "label": "Modo M (Manual)", "action": "setMode", "value": "M" }
+    ]
+  },
+  {
+    "id": "extras",
+    "order": 8,
+    "tag": "8 · Cierre y Funciones Extra",
+    "title": "Visor, Pantalla, Flash y Balance de Blancos",
+    "lead": "Más allá de la exposición, una cámara moderna integra herramientas de encuadre, color e iluminación que completan el flujo de trabajo.",
+    "partId": "pantalla",
+    "view": { "yaw": 2.79, "pitch": 0.14, "distance": 5.1, "target": [0.05, -0.05, -0.35] },
+    "xray": false,
+    "explode": 0,
+    "detachLens": false,
+    "bullets": [
+      "Visor (OVF / EVF) y Pantalla LCD abatible: permiten componer con precisión en exteriores soleados o ángulos difíciles.",
+      "Balance de Blancos (Kelvin): corrige el color dominante de las luces (tungsteno cálido vs luz día vs sombra fría).",
+      "Flash y Zapata (Hot Shoe): aportan luz extra sincronizada o permiten conectar flashes externos y micrófonos.",
+      "Formatos: JPG (listo para compartir) vs RAW (negativo digital con máxima información para editar)."
+    ],
+    "analogy": "Cierre ideal para exponer: 'Una cámara no hace buenas fotos sola: es una caja de herramientas físicas y ópticas que traducen tu intención visual en luz'.",
+    "demos": [
+      { "label": "📱 Abatir Pantalla 3D", "action": "toggleTiltLcd" },
+      { "label": "⚡ Disparar con Flash", "action": "toggleFlashAndShoot" },
+      { "label": "❄️ Balance Frío / Cálido", "action": "cycleWB" }
+    ]
+  }
+]

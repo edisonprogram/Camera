@@ -1,0 +1,53 @@
+<header class="topbar">
+  <div class="brand">
+    <img src="logo-camara.svg" alt="Logo cámara" class="brand-logo" />
+    <div>
+      <h1>Cámara 3D Interactiva</h1>
+      <span class="subtitle">Planos Técnicos · Generalidad y Funciones</span>
+    </div>
+  </div>
+
+  <nav class="mode-pills" role="tablist" aria-label="Modo de uso">
+    @for (tab of tabs; track tab.id) {
+      <button
+        type="button"
+        class="pill"
+        role="tab"
+        [class.active]="state.activeTab() === tab.id"
+        [attr.aria-selected]="state.activeTab() === tab.id"
+        (click)="state.setTab(tab.id)">
+        {{ tab.label }}
+      </button>
+    }
+  </nav>
+
+  <div class="topbar-actions">
+    <button
+      type="button"
+      class="icon-btn"
+      title="Atajos de teclado para exponer (?)"
+      (click)="toggleShortcuts()">
+      <span class="btn-ico">⌨️</span>
+      <span class="btn-lbl">Atajos</span>
+    </button>
+
+    <button
+      type="button"
+      class="icon-btn"
+      title="Activar o silenciar el sonido del obturador"
+      [attr.aria-pressed]="state.soundEnabled()"
+      (click)="toggleSound()">
+      <span class="btn-ico">{{ state.soundEnabled() ? '🔊' : '🔇' }}</span>
+      <span class="btn-lbl">Sonido</span>
+    </button>
+
+    <button
+      type="button"
+      class="icon-btn"
+      title="Modo Pantalla Completa para exponer (F)"
+      (click)="toggleFullscreen()">
+      <span class="btn-ico">⛶</span>
+      <span class="btn-lbl">Presentar</span>
+    </button>
+  </div>
+</header>
